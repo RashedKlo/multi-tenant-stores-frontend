@@ -467,23 +467,32 @@ http://localhost:3000
 
 # Production Build
 
-Build the application:
+Build the application for Cloudflare Workers:
 
 ```bash
 npm run build
 ```
 
-Start the production server:
+For the standard Next.js production build instead:
 
 ```bash
-npm run start
+npm run build:next
 ```
 
 ---
 
-# Cloudflare / Vinext
+# Cloudflare Workers / Vinext
 
-The repository also provides an alternative deployment workflow using Vinext/Cloudflare tooling.
+The default `npm run build` generates Cloudflare Worker output using Vinext. In the Cloudflare Workers Git integration, use:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| Worker name | `saha-booking-sy` |
+
+The deploy command uses the checked-in `wrangler.jsonc` configuration and requires Cloudflare authentication and an account ID. The optional `npm run deploy:vinext` script is also available for Vinext's integrated deployment workflow.
 
 ### Development
 
@@ -516,8 +525,9 @@ npm run deploy:vinext
 | Command                 | Description                                   |
 | ----------------------- | --------------------------------------------- |
 | `npm run dev`           | Start Next.js development server              |
-| `npm run build`         | Create production build                       |
-| `npm run start`         | Start production server                       |
+| `npm run build`         | Build the Cloudflare Worker with Vinext       |
+| `npm run build:next`    | Create a standard Next.js production build    |
+| `npm run start`         | Start the standard Next.js production server  |
 | `npm run lint`          | Run ESLint                                    |
 | `npm run dev:vinext`    | Start Vinext development environment          |
 | `npm run build:vinext`  | Build using Vinext                            |

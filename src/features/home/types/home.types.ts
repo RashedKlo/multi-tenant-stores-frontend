@@ -1,5 +1,3 @@
-import { StoreSummary } from "@/features/modules/types/modules.types";
-
 export type HomeBanner = {
   id: string;
   title: string;

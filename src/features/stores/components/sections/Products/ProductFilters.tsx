@@ -1,7 +1,7 @@
 // features/stores/components/sections/Products/ProductFilters.tsx
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FormField, ToggleChip } from "@/shared/lib/ui";
 import { useDebouncedCallback } from "@/shared/hooks/use-debounced-callback";
@@ -26,14 +26,17 @@ export function ProductFilters({
   const t = useTranslations("productFilters");
 
   // Local draft so typing feels instant; only commit (→ URL/refetch) after a pause.
-  const [draftMin, setDraftMin] = useState(minPrice?.toString() ?? "");
-  const [draftMax, setDraftMax] = useState(maxPrice?.toString() ?? "");
-
-  // Stay in sync if filters are cleared externally (reset button / back nav).
-  useEffect(() => {
-    setDraftMin(minPrice?.toString() ?? "");
-    setDraftMax(maxPrice?.toString() ?? "");
-  }, [minPrice, maxPrice]);
+  const [draft, setDraft] = useState({
+    sourceMinPrice: minPrice,
+    sourceMaxPrice: maxPrice,
+    min: minPrice?.toString() ?? "",
+    max: maxPrice?.toString() ?? "",
+  });
+  const pricePropsChanged =
+    !Object.is(draft.sourceMinPrice, minPrice) ||
+    !Object.is(draft.sourceMaxPrice, maxPrice);
+  const draftMin = pricePropsChanged ? minPrice?.toString() ?? "" : draft.min;
+  const draftMax = pricePropsChanged ? maxPrice?.toString() ?? "" : draft.max;
 
   const commitPrice = useDebouncedCallback((min: string, max: string) => {
     const parsedMin = min === "" ? undefined : Number(min);
@@ -45,12 +48,22 @@ export function ProductFilters({
   }, 500);
 
   const handleMinChange = (value: string) => {
-    setDraftMin(value);
+    setDraft({
+      sourceMinPrice: minPrice,
+      sourceMaxPrice: maxPrice,
+      min: value,
+      max: draftMax,
+    });
     commitPrice(value, draftMax);
   };
 
   const handleMaxChange = (value: string) => {
-    setDraftMax(value);
+    setDraft({
+      sourceMinPrice: minPrice,
+      sourceMaxPrice: maxPrice,
+      min: draftMin,
+      max: value,
+    });
     commitPrice(draftMin, value);
   };
 
@@ -100,8 +113,12 @@ export function ProductFilters({
         <button
           type="button"
           onClick={() => {
-            setDraftMin("");
-            setDraftMax("");
+            setDraft({
+              sourceMinPrice: minPrice,
+              sourceMaxPrice: maxPrice,
+              min: "",
+              max: "",
+            });
             onReset();
           }}
           className="shrink-0 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"

@@ -1,6 +1,6 @@
 // features/modules/api/get-nearby-stores.ts
 import { fetchJson } from "@/shared/lib/http/fetch-json";
-import { fail, type Result } from "@/shared/lib/result";
+import { type Result } from "@/shared/lib/result";
 import { REVALIDATE } from "@/shared/config/cache";
 import { PagedNearbyStores } from "../types/home.types";
 

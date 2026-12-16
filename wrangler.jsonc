@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "multi-tenant-stores-frontend",
+  "name": "saha-booking-sy",
   "compatibility_date": "2026-08-26",
   "compatibility_flags": [
     "nodejs_compat"
@@ -24,7 +24,7 @@
   "kv_namespaces": [
     {
       "binding": "VINEXT_KV_CACHE",
-      "id": "c92491d25f7f4a76abf3b50bcc3eeb7d"
+      "id": "62cd98c01038415c91d8e3e944daa98b"
     }
   ]
 }
