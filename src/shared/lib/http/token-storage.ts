@@ -74,9 +74,36 @@ export async function clearGuestCookie() {
 
 export async function getUserLocation(): Promise<{ lat: number; lng: number } | null> {
   const store = await cookies();
-  const value = store.get("user_location")?.value??"";
-    const parsed = JSON.parse(value) as { lat: number; lng: number };
-    return { lat: parsed.lat, lng: parsed.lng };
+  const value = store.get("user_location")?.value;
+
+  if (!value) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch (error) {
+    if (error instanceof SyntaxError) return null;
+    throw error;
+  }
+
+  if (
+    typeof parsed !== "object" ||
+    parsed === null ||
+    !("lat" in parsed) ||
+    !("lng" in parsed) ||
+    typeof parsed.lat !== "number" ||
+    typeof parsed.lng !== "number" ||
+    !Number.isFinite(parsed.lat) ||
+    !Number.isFinite(parsed.lng) ||
+    parsed.lat < -90 ||
+    parsed.lat > 90 ||
+    parsed.lng < -180 ||
+    parsed.lng > 180
+  ) {
+    return null;
+  }
+
+  return { lat: parsed.lat, lng: parsed.lng };
 }
 
 export async function setUserLocationAction(lat: number, lng: number) {

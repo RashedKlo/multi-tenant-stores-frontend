@@ -23,7 +23,7 @@ export default function HomeNotFound() {
       <div className="max-w-md space-y-1.5">
         <h1 className="text-2xl font-semibold text-foreground">Page not found</h1>
         <p className="text-sm text-muted-foreground">
-          The home page you&apos;re looking for doesn&apos;t exist, or may have moved.
+          The page you&apos;re looking for doesn&apos;t exist, or may have moved.
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cairo, Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import Script from "next/script";
@@ -14,12 +14,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Geist has no Arabic glyphs, so Cairo covers Arabic text.
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "MarketPlace",
-    template: "%s · MarketPlace",
+    default: "Saha | ساحة",
+    template: "%s · Saha",
   },
-  description: "Order from restaurants, markets and pharmacies near you.",
+  description: "Book football pitches in Aleppo.",
 };
 
 // Matches --background in globals.css so the browser chrome (address bar,
@@ -27,7 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: dark)", color: "#021331" },
   ],
 };
 
@@ -47,13 +53,14 @@ export default async function RootLayout({
       lang={locale}
       dir={direction}
       className={theme === "dark" ? "dark" : ""}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable}`}>
         <Script
-  src="https://accounts.google.com/gsi/client"
-  strategy="afterInteractive"
-/>
+          src="https://accounts.google.com/gsi/client"
+          strategy="afterInteractive"
+        />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

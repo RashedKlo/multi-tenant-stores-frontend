@@ -4,20 +4,20 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #021331;
 
-  --border: #e5e7eb;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
+  --border: #dfe4ec;
+  --muted: #eef1f5;
+  --muted-foreground: #526078;
 
-  --primary: #2563eb;
+  --primary: #00744b;
   --primary-foreground: #ffffff;
 
-  --danger: #dc2626;
+  --danger: #c62828;
   --danger-foreground: #ffffff;
 
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #021331;
 
   --radius: 0.75rem;
 
@@ -30,21 +30,21 @@
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #021331;
+  --foreground: #ffffff;
 
-  --border: #27272a;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
+  --border: #1d355c;
+  --muted: #0e2344;
+  --muted-foreground: #a9b6cc;
 
-  --primary: #60a5fa;
-  --primary-foreground: #0a0a0a;
+  --primary: #0dc774;
+  --primary-foreground: #021331;
 
-  --danger: #f87171;
-  --danger-foreground: #450a0a;
+  --danger: #ff7070;
+  --danger-foreground: #3d0a0a;
 
-  --card: #111113;
-  --card-foreground: #ededed;
+  --card: #081b3b;
+  --card-foreground: #ffffff;
 
   color-scheme: dark;
 }
@@ -68,7 +68,7 @@
 
   --radius-DEFAULT: var(--radius);
 
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), var(--font-cairo);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -89,7 +89,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), var(--font-cairo), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -174,9 +174,10 @@ body {
   margin: 0 !important;
   border-radius: 999px;
   background: var(--muted-foreground);
-  opacity: 0.;
+  opacity: 0.4;
   cursor: pointer;
-  touch-action: manipulation,
+  touch-action: manipulation;
+  transition:
     width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.3s ease,
     background-color 0.3s ease;
@@ -228,4 +229,3 @@ body {
 @keyframes fade-in-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .animate-fade-in-up { animation: fade-in-up 0.2s ease-out; }
 @media (prefers-reduced-motion: reduce) { .animate-fade-in-up { animation: none; } }
-

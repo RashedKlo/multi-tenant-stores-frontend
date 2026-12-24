@@ -30,14 +30,19 @@ cp .env.example .env.local
 npm run lint
 npm run typecheck
 npm run build
+npm run dev
 ```
 
 Required environment variables for local development and CI builds:
 
 ```env
-NEXT_PUBLIC_API_URL=https://api.example.com
+NEXT_PUBLIC_API_URL=http://localhost:8080
 NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-client-id
 ```
+
+With the backend running locally, open the frontend at `http://localhost:3000`.
+The backend API and its Scalar documentation are available at
+`http://localhost:8080` and `http://localhost:8080/scalar/`.
 
 GitHub Actions runs the same quality gates on pushes and pull requests to `main`:
 

@@ -2,11 +2,11 @@
 import type { ReactNode } from "react";
 
 interface AuthShellProps {
-  children: ReactNode;
+  readonly children: ReactNode;
   /** Optional page title shown above the card */
-  title?: string;
+  readonly title?: string;
   /** Optional subtitle under the title */
-  subtitle?: string;
+  readonly subtitle?: string;
 }
 
 /**

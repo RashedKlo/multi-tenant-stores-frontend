@@ -1,53 +1,46 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { GlobeIcon } from "./icons";
 import { cn } from "@/shared/lib/utils";
 
-const LOCALES = [
-  { code: "en", label: "EN" },
-  { code: "ar", label: "AR" },
-] as const;
+import { GlobeIcon } from "./icons";
+import { ICON_BUTTON_CLASS } from "../lib/icon-button";
+import { writePreferenceCookie } from "../lib/preference-cookie";
 
-interface LocaleSwitcherProps {
-  /** e.g. "Switch language to" — the target label is appended for a11y. */
-  ariaLabelPrefix: string;
-  className?: string;
-}
+const LOCALE_COOKIE = "locale";
+const LOCALES = ["en", "ar"] as const;
 
 /**
- * Two-locale toggle: always shows the language you'd switch *to*, which
- * keeps it a single tap instead of a dropdown. Writes the same `locale`
- * cookie `src/i18n/request.ts` reads, then refreshes the server tree so
- * `dir`/`lang` on <html> and every translated string update together.
+ * Shows the language you would switch *to*: one tap, no dropdown. Writes
+ * the cookie `i18n/request.ts` reads, then refreshes the server tree so
+ * `lang`/`dir` and every string update together.
  */
-export function LocaleSwitcher({ ariaLabelPrefix, className }: LocaleSwitcherProps) {
+export function LocaleSwitcher({ className }: { className?: string }) {
+  const t = useTranslations("layout.actions");
   const locale = useLocale();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const next = LOCALES.find((l) => l.code !== locale) ?? LOCALES[0];
+  const nextLocale = LOCALES.find((code) => code !== locale) ?? LOCALES[0];
+  const nextLabel = nextLocale.toUpperCase();
 
-  const switchLocale = () => {
-    document.cookie = `locale=${next.code}; path=/; max-age=31536000; samesite=lax`;
+  const handleSwitch = () => {
+    writePreferenceCookie(LOCALE_COOKIE, nextLocale);
     startTransition(() => router.refresh());
   };
 
   return (
     <button
       type="button"
-      onClick={switchLocale}
+      onClick={handleSwitch}
       disabled={isPending}
-      aria-label={`${ariaLabelPrefix} ${next.label}`}
-      className={cn(
-        "flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50",
-        className
-      )}
+      aria-label={`${t("switchLanguage")} ${nextLabel}`}
+      className={cn(ICON_BUTTON_CLASS, "gap-1.5 px-3 text-sm font-medium", className)}
     >
-      <GlobeIcon className="h-4 w-4" />
-      <span>{next.label}</span>
+      <GlobeIcon className="size-4" />
+      <span>{nextLabel}</span>
     </button>
   );
 }

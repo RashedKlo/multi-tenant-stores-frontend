@@ -32,9 +32,9 @@ export default function HomeError({ error, reset }: HomeErrorProps) {
       </span>
 
       <div className="max-w-md space-y-1.5">
-        <p className="text-xl font-semibold text-foreground">Something went wrong</p>
+        <h1 className="text-xl font-semibold text-foreground">Something went wrong</h1>
         <p className="text-sm text-muted-foreground">
-          The home page couldn&apos;t load. Try again, and if it keeps happening, check back
+          This page couldn&apos;t load. Try again, and if it keeps happening, check back
           in a bit.
         </p>
       </div>

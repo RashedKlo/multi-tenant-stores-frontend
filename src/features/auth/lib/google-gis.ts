@@ -37,14 +37,28 @@ type GoogleIdentityServices = {
 declare global {
   interface Window {
     google?: GoogleIdentityServices;
+    __marketplaceGoogleGisState?: {
+      initialized: boolean;
+      credentialCallback: GoogleCredentialCallback | null;
+    };
   }
 }
 
 let googleReadyPromise: Promise<boolean> | null = null;
-let credentialCallback: GoogleCredentialCallback | null = null;
 
 function isGoogleGisReady(): boolean {
   return Boolean(window.google?.accounts?.id);
+}
+
+function getGoogleGisState() {
+  if (!window.__marketplaceGoogleGisState) {
+    window.__marketplaceGoogleGisState = {
+      initialized: false,
+      credentialCallback: null,
+    };
+  }
+
+  return window.__marketplaceGoogleGisState;
 }
 
 /**
@@ -89,8 +103,8 @@ function waitForGoogle(maxMs = 8000): Promise<boolean> {
 /**
  * Initialize Google Identity Services.
  *
- * Safe to call multiple times. The callback is kept at module scope so
- * Google's SDK always invokes the latest application callback.
+ * The callback and initialization flag live on `window` so they survive
+ * component remounts and development hot reloads.
  */
 export async function initGoogleGis(
   onCredential: GoogleCredentialCallback,
@@ -108,25 +122,30 @@ export async function initGoogleGis(
     return false;
   }
 
-  credentialCallback = onCredential;
+  const state = getGoogleGisState();
+  state.credentialCallback = onCredential;
 
-  window.google.accounts.id.initialize({
-    client_id: CLIENT_ID,
+  if (!state.initialized) {
+    window.google.accounts.id.initialize({
+      client_id: CLIENT_ID,
 
-    callback: (response) => {
-      const token = response.credential;
+      callback: (response) => {
+        const token = response.credential;
 
-      if (!token) {
-        return;
-      }
+        if (!token) {
+          return;
+        }
 
-      credentialCallback?.(token);
-    },
+        window.__marketplaceGoogleGisState?.credentialCallback?.(token);
+      },
 
-    auto_select: false,
-    cancel_on_tap_outside: true,
-    context: options.context ?? "signin",
-  });
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      context: options.context ?? "signin",
+    });
+
+    state.initialized = true;
+  }
 
   return true;
 }
